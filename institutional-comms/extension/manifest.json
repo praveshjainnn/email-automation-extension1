@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "InstituteMail Mediator",
+  "version": "1.0.0",
+  "description": "AI-powered institutional communication mediation system for email governance.",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "InstituteMail Mediator"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "identity",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://localhost:8000/*",
+    "https://your-backend-domain.com/*"
+  ],
+  "oauth2": {
+    "client_id": "463957227816-5ctruge4jgmv9b0eop9mk272n0mf0ocg.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.send",
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["panel/panel.html"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ]
+}
